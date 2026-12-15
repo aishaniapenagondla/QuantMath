@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuantMath | Construction Cost Estimator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* View navigation */
+        .app-view {
+            display: none;
+        }
+
+        .app-view.active {
+            display: block;
+        }
+
+        .service-card {
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            border: none;
+            font: inherit;
+        }
+
+        .service-card:focus-visible,
+        .nav-link:focus-visible {
+            outline: 3px solid #4f8cff;
+            outline-offset: 3px;
+        }
+
+        .coming-soon {
+            padding: 35px;
+            text-align: center;
+        }
+
+        .coming-soon h2 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">Q</div>
+            <div>
+                <h2>QuantMath</h2>
+                <p>BUILD COST INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-view="dashboard">
+                ▦ Dashboard
+            </a>
+
+            <a href="#building-calculator" class="nav-link" data-view="building-calculator">
+                ⌂ Building Calculator
+            </a>
+
+            <a href="#material-estimator" class="nav-link" data-view="material-estimator">
+                ▤ Material Estimator
+            </a>
+
+            <a href="#cost-analyzer" class="nav-link" data-view="cost-analyzer">
+                ₹ Cost Analyzer
+            </a>
+
+            <a href="#price-comparison" class="nav-link" data-view="price-comparison">
+                ⇄ Price Comparison
+            </a>
+
+            <a href="#budget-optimization" class="nav-link" data-view="budget-optimization">
+                ⌁ Budget Optimization
+            </a>
+
+            <a href="#reports" class="nav-link" data-view="reports">
+                ▥ Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Engineering Mathematics Project</p>
+            <span>Version 1.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="app-view active">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your construction cost workspace.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">Q</div>
+                    <span>My Workspace</span>
+                </div>
+            </header>
+
+
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-label">QUANTMATH OVERVIEW</p>
+
+                    <h2>Plan smarter. Build better.</h2>
+
+                    <p>
+                        Calculate construction requirements,
+                        analyze costs and explore budget alternatives.
+                    </p>
+                </div>
+
+                <div class="welcome-symbol">⌂</div>
+            </section>
+
+
+            <!-- PROJECT OVERVIEW -->
+
+            <section class="summary-section">
+
+                <div class="section-heading">
+                    <h2>Project Overview</h2>
+                    <span>Summary</span>
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <p>Total Projects</p>
+                        <h3>0</h3>
+                        <span>No projects created yet</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Estimated Area</p>
+                        <h3>0 <small>m²</small></h3>
+                        <span>Building floor area</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Estimated Cost</p>
+                        <h3>₹0</h3>
+                        <span>Cost analysis not yet available</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Materials Analyzed</p>
+                        <h3>0</h3>
+                        <span>Material categories</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SERVICES -->
+
+            <section class="summary-section">
+
+                <div class="section-heading">
+                    <h2>Construction Services</h2>
+                    <span>Select a service to get started</span>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <button type="button"
+                        class="dashboard-panel service-card"
+                        data-view="building-calculator">
+
+                        <div class="start-icon">⌂</div>
+
+                        <h3>Building Calculator</h3>
+
+                        <p class="panel-description">
+                            Calculate floor area, wall area,
+                            room volume and opening area.
+                        </p>
+
+                        <span>Open calculator →</span>
+
+                    </button>
+
+
+                    <button type="button"
+                        class="dashboard-panel service-card"
+                        data-view="material-estimator">
+
+                        <div class="start-icon">▤</div>
+
+                        <h3>Material Estimator</h3>
+
+                        <p class="panel-description">
+                            Estimate tiles, cement, sand,
+                            plaster and paint requirements.
+                        </p>
+
+                        <span>Open estimator →</span>
+
+                    </button>
+
+
+                    <button type="button"
+                        class="dashboard-panel service-card"
+                        data-view="cost-analyzer">
+
+                        <div class="start-icon">₹</div>
+
+                        <h3>Cost Analyzer</h3>
+
+                        <p class="panel-description">
+                            Analyze estimated construction
+                            expenses.
+                        </p>
+
+                        <span>Explore service →</span>
+
+                    </button>
+
+
+                    <button type="button"
+                        class="dashboard-panel service-card"
+                        data-view="price-comparison">
+
+                        <div class="start-icon">⇄</div>
+
+                        <h3>Price Comparison</h3>
+
+                        <p class="panel-description">
+                            Compare material prices and
+                            evaluate alternatives.
+                        </p>
+
+                        <span>Explore service →</span>
+
+                    </button>
+
+
+                    <button type="button"
+                        class="dashboard-panel service-card"
+                        data-view="budget-optimization">
+
+                        <div class="start-icon">⌁</div>
+
+                        <h3>Budget Optimization</h3>
+
+                        <p class="panel-description">
+                            Explore mathematical approaches
+                            to construction budget planning.
+                        </p>
+
+                        <span>Explore service →</span>
+
+                    </button>
+
+
+                    <button type="button"
+                        class="dashboard-panel service-card"
+                        data-view="reports">
+
+                        <div class="start-icon">▥</div>
+
+                        <h3>Reports</h3>
+
+                        <p class="panel-description">
+                            View and organize your
+                            construction calculations.
+                        </p>
+
+                        <span>Explore service →</span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- MATHEMATICAL CONCEPTS -->
+
+            <section class="dashboard-grid">
+
+                <div class="dashboard-panel">
+
+                    <h2>Getting Started</h2>
+
+                    <p class="panel-description">
+                        Start a construction estimation project.
+                    </p>
+
+                    <div class="start-content">
+                        <div class="start-icon">⌂</div>
+
+                        <h3>Your workspace is ready</h3>
+
+                        <p>
+                            Begin with building geometry and
+                            continue with material estimation.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-panel">
+
+                    <h2>Mathematical Analysis</h2>
+
+                    <p class="panel-description">
+                        Concepts used in QuantMath.
+                    </p>
+
+                    <div class="concept-list">
+                        <div>Geometry <span>Area calculations</span></div>
+                        <div>Volume <span>Material requirements</span></div>
+                        <div>Statistics <span>Price analysis</span></div>
+                        <div>Optimization <span>Budget alternatives</span></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- ================= BUILDING CALCULATOR ================= -->
+
+        <section id="building-calculator" class="app-view calculator-section">
+
+            <header class="topbar">
+                <div>
+                    <h1>Building Geometry Calculator</h1>
+                    <p>Calculate room dimensions, areas and volume.</p>
+                </div>
+            </header>
+
+
+            <div class="calculator-intro">
+
+                <h2>Room Geometry Analysis</h2>
+
+                <p>
+                    Enter the room dimensions and opening details.
+                    QuantMath will calculate the geometric measurements.
+                </p>
+
+                <p class="unit-note">
+                    All dimensions must be entered in metres (m).
+                </p>
+
+            </div>
+
+
+            <!-- ROOM DIMENSIONS -->
+
+            <div class="calculator-panel">
+
+                <h3>1. Room Dimensions</h3>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="length">Room Length (m)</label>
+                        <input type="number" id="length"
+                            min="0.01" step="any" value="10">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="width">Room Width (m)</label>
+                        <input type="number" id="width"
+                            min="0.01" step="any" value="8">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height">Room Height (m)</label>
+                        <input type="number" id="height"
+                            min="0.01" step="any" value="3">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DOOR DETAILS -->
+
+            <div class="calculator-panel">
+
+                <h3>2. Door Details</h3>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="door_count">Number of Doors</label>
+                        <input type="number" id="door_count"
+                            min="0" step="1" value="2">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="door_width">Door Width (m)</label>
+                        <input type="number" id="door_width"
+                            min="0.01" step="any" value="0.9">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="door_height">Door Height (m)</label>
+                        <input type="number" id="door_height"
+                            min="0.01" step="any" value="2.1">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- WINDOW DETAILS -->
+
+            <div class="calculator-panel">
+
+                <h3>3. Window Details</h3>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="window_count">Number of Windows</label>
+                        <input type="number" id="window_count"
+                            min="0" step="1" value="2">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="window_width">Window Width (m)</label>
+                        <input type="number" id="window_width"
+                            min="0.01" step="any" value="1.2">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="window_height">Window Height (m)</label>
+                        <input type="number" id="window_height"
+                            min="0.01" step="any" value="1">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CALCULATE BUTTON -->
+
+            <div class="calculator-actions">
+
+                <button type="button" id="calculate-btn">
+                    Calculate Geometry
+                </button>
+
+                <p id="error-message" role="alert"></p>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div class="calculator-panel results-panel">
+
+                <h3>4. Calculation Results</h3>
+
+                <p class="panel-description">
+                    Calculated values will appear here after submission.
+                </p>
+
+                <div class="results-grid">
+
+                    <div class="result-card">
+                        <p>Floor Area</p>
+                        <h2 id="floor-area">--</h2>
+                        <span>m²</span>
+                    </div>
+
+                    <div class="result-card">
+                        <p>Total Wall Area</p>
+                        <h2 id="wall-area">--</h2>
+                        <span>m²</span>
+                    </div>
+
+                    <div class="result-card">
+                        <p>Room Volume</p>
+                        <h2 id="room-volume">--</h2>
+                        <span>m³</span>
+                    </div>
+
+                    <div class="result-card">
+                        <p>Total Opening Area</p>
+                        <h2 id="opening-area">--</h2>
+                        <span>m²</span>
+                    </div>
+
+                    <div class="result-card">
+                        <p>Net Paintable Wall Area</p>
+                        <h2 id="net-wall-area">--</h2>
+                        <span>m²</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MATHEMATICAL FORMULAS -->
+
+            <div class="calculator-panel">
+
+                <h3>5. Mathematical Formulas Used</h3>
+
+                <div class="formula-list">
+
+                    <p><strong>Floor Area:</strong> Length × Width</p>
+
+                    <p>
+                        <strong>Total Wall Area:</strong>
+                        2 × (Length + Width) × Height
+                    </p>
+
+                    <p>
+                        <strong>Room Volume:</strong>
+                        Length × Width × Height
+                    </p>
+
+                    <p>
+                        <strong>Door Area:</strong>
+                        Number of Doors × Door Width × Door Height
+                    </p>
+
+                    <p>
+                        <strong>Window Area:</strong>
+                        Number of Windows × Window Width × Window Height
+                    </p>
+
+                    <p>
+                        <strong>Net Wall Area:</strong>
+                        Total Wall Area − Total Opening Area
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= MATERIAL ESTIMATOR ================= -->
+
+        <section id="material-estimator" class="app-view calculator-section">
+
+            <header class="topbar">
+                <div>
+                    <h1>Material Estimator</h1>
+                    <p>Estimate construction material requirements.</p>
+                </div>
+            </header>
+
+
+            <div class="calculator-intro">
+
+                <h2>Construction Quantity Analysis</h2>
+
+                <p>
+                    Calculate approximate quantities of tiles,
+                    plaster, cement, sand and paint.
+                </p>
+
+                <p class="unit-note">
+                    Use the Building Calculator results as input.
+                </p>
+
+            </div>
+
+
+            <!-- AREA INPUTS -->
+
+            <div class="calculator-panel">
+
+                <h3>1. Building Measurements</h3>
+
+                <p class="panel-description">
+                    Enter the calculated areas from the Building Calculator.
+                </p>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="material-floor-area">Floor Area (m²)</label>
+
+                        <input type="number" id="material-floor-area"
+                            min="0.01" step="any" placeholder="e.g. 80">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="material-wall-area">Net Wall Area (m²)</label>
+
+                        <input type="number" id="material-wall-area"
+                            min="0.01" step="any" placeholder="e.g. 101.82">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MATERIAL ASSUMPTIONS -->
+
+            <div class="calculator-panel">
+
+                <h3>2. Material Assumptions</h3>
+
+                <p class="panel-description">
+                    Adjust these values according to the materials selected.
+                </p>
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="tile-length">Tile Length (mm)</label>
+                        <input type="number" id="tile-length"
+                            value="600" min="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tile-width">Tile Width (mm)</label>
+                        <input type="number" id="tile-width"
+                            value="600" min="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tile-wastage">Tile Wastage (%)</label>
+                        <input type="number" id="tile-wastage"
+                            value="10" min="0" max="100" step="any">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="plaster-thickness">Plaster Thickness (mm)</label>
+                        <input type="number" id="plaster-thickness"
+                            value="12" min="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="paint-coverage">Paint Coverage (m²/litre)</label>
+                        <input type="number" id="paint-coverage"
+                            value="10" min="0.01" step="any">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="paint-coats">Number of Paint Coats</label>
+                        <input type="number" id="paint-coats"
+                            value="2" min="1" step="1">
+                    </div>
+
+                </div>
+
+
+                <div class="calculator-actions">
+
+                    <button type="button" id="calculate-materials-btn"
+                        class="primary-button">
+                        Calculate Materials
+                    </button>
+
+                </div>
+
+                <p id="material-error" class="error-message" role="alert"></p>
+
+            </div>
+
+
+            <!-- MATERIAL RESULTS -->
+
+            <div id="material-results" class="calculator-panel" hidden>
+
+                <h3>3. Estimated Material Requirements</h3>
+
+                <div class="results-grid">
+
+                    <div class="result-card">
+                        <span>Floor Tiles</span>
+                        <strong id="result-tiles">--</strong>
+                        <small>Pieces</small>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Wet Plaster</span>
+                        <strong id="result-plaster">--</strong>
+                        <small>m³</small>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Cement</span>
+                        <strong id="result-cement">--</strong>
+                        <small>Bags (approx.)</small>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Sand</span>
+                        <strong id="result-sand">--</strong>
+                        <small>m³</small>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Paint</span>
+                        <strong id="result-paint">--</strong>
+                        <small>Litres</small>
+                    </div>
+
+                    <div class="result-card">
+                        <span>Paintable Area</span>
+                        <strong id="result-paint-area">--</strong>
+                        <small>m²</small>
+                    </div>
+
+                </div>
+
+                <p class="panel-description">
+                    These are preliminary estimates based on the assumptions above.
+                    Actual quantities may vary with site conditions and product specifications.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= COST ANALYZER ================= -->
+
+        
+<section class="app-view" id="cost-analyzer" data-title="Cost Analyzer"></section>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">COST MANAGEMENT</p>
+      <h1>Cost Analyzer</h1>
+      <p class="muted">Calculate estimated material expenses using your own rates.</p>
+    </div>
+    <span class="module-badge">03 / COST</span>
+  </header>
+
+  <div class="module-intro">
+    <div><span class="intro-icon">₹</span></div>
+    <div>
+      <h2>Material cost calculation</h2>
+      <p>Complete the Material Estimator first. Then enter the rates charged by your supplier.</p>
+    </div>
+  </div>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <span class="step-number">01</span>
+      <div>
+        <h3>Material unit rates</h3>
+        <p>Enter the price for one unit of each material in Indian rupees (₹).</p>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="rate-tile">Price per tile <small>₹ / piece</small></label>
+        <input type="number" id="rate-tile" min="0" step="any" placeholder="e.g. 45">
+      </div>
+
+      <div class="field">
+        <label for="rate-cement">Price per cement bag <small>₹ / bag</small></label>
+        <input type="number" id="rate-cement" min="0" step="any" placeholder="e.g. 380">
+      </div>
+
+      <div class="field">
+        <label for="rate-sand">Price per sand volume <small>₹ / m³</small></label>
+        <input type="number" id="rate-sand" min="0" step="any" placeholder="e.g. 1800">
+      </div>
+
+      <div class="field">
+        <label for="rate-paint">Price per litre of paint <small>₹ / litre</small></label>
+        <input type="number" id="rate-paint" min="0" step="any" placeholder="e.g. 250">
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Enter actual supplier quotations. The example values are placeholders only; QuantMath does not fetch live market prices.
+    </p>
+
+    <div class="action-row">
+      <button class="button button-primary" id="calculate-cost-btn">
+        Calculate total cost <span>→</span>
+      </button>
+      <p class="error-message" id="cost-error" role="alert"></p>
+    </div>
+  </article>
+
+  <article class="panel results-panel">
+    <div class="panel-heading">
+      <span class="result-heading-icon">₹</span>
+      <div>
+        <h3>Estimated cost breakdown</h3>
+        <p>Calculated from your material quantities and entered rates.</p>
+      </div>
+    </div>
+
+    <div id="cost-empty" class="empty-state">
+      <span>₹</span>
+      <strong>Your cost analysis will appear here</strong>
+      <p>Calculate material quantities first, then enter the unit rates above.</p>
+    </div>
+
+    <div id="cost-results" hidden>
+      <div class="result-list">
+        <div class="result-line">
+          <span>Floor tiles</span>
+          <strong id="cost-tiles">—</strong>
+        </div>
+        <div class="result-line">
+          <span>Cement</span>
+          <strong id="cost-cement">—</strong>
+        </div>
+        <div class="result-line">
+          <span>Sand</span>
+          <strong id="cost-sand">—</strong>
+        </div>
+        <div class="result-line">
+          <span>Paint</span>
+          <strong id="cost-paint">—</strong>
+        </div>
+        <div class="result-line featured-result">
+          <span>Total estimated material cost</span>
+          <strong id="cost-total">—</strong>
+        </div>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      This is a material-cost estimate only. Labour, transport, equipment, taxes and other expenses are not included.
+    </p>
+  </article>
+</section>
+
+
+
+        <!-- ================= PRICE COMPARISON ================= -->
+
+        
+<section class="app-view calculator-section" id="price-comparison">
+
+    <div class="section-heading">
+        <h2>Supplier Price Comparison</h2>
+        <p>Compare material prices from different suppliers and identify potential savings.</p>
+    </div>
+
+    <div class="calculator-panel">
+
+        <h3>Supplier Details</h3>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="supplier-1">Supplier 1</label>
+                <input type="text" id="supplier-1" value="Supplier A">
+            </div>
+
+            <div class="input-group">
+                <label for="supplier-2">Supplier 2</label>
+                <input type="text" id="supplier-2" value="Supplier B">
+            </div>
+
+            <div class="input-group">
+                <label for="supplier-3">Supplier 3</label>
+                <input type="text" id="supplier-3" value="Supplier C">
+            </div>
+
+        </div>
+
+        <h3>Material Rates (₹)</h3>
+        <p>Enter the price per unit offered by each supplier.</p>
+
+        <div class="table-responsive">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Supplier 1</th>
+                        <th>Supplier 2</th>
+                        <th>Supplier 3</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Cement</td>
+                        <td><input type="number" id="price-cement-1" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-cement-2" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-cement-3" min="0" step="0.01" placeholder="₹"></td>
+                        <td>Bag</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sand</td>
+                        <td><input type="number" id="price-sand-1" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-sand-2" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-sand-3" min="0" step="0.01" placeholder="₹"></td>
+                        <td>m³</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tiles</td>
+                        <td><input type="number" id="price-tiles-1" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-tiles-2" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-tiles-3" min="0" step="0.01" placeholder="₹"></td>
+                        <td>Piece</td>
+                    </tr>
+
+                    <tr>
+                        <td>Paint</td>
+                        <td><input type="number" id="price-paint-1" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-paint-2" min="0" step="0.01" placeholder="₹"></td>
+                        <td><input type="number" id="price-paint-3" min="0" step="0.01" placeholder="₹"></td>
+                        <td>Litre</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button id="compare-prices-btn" type="button">
+            Compare Supplier Prices
+        </button>
+
+        <p id="comparison-error" class="error-message" hidden></p>
+
+    </div>
+
+    <div id="comparison-results" class="calculator-panel" hidden>
+
+        <h3>Comparison Results</h3>
+
+        <div id="comparison-summary"></div>
+
+        <div class="results-grid">
+            <div class="result-card">
+                <h3>Lowest Total Cost</h3>
+                <p id="cheapest-total" class="result-value">₹0</p>
+                <span id="cheapest-supplier"></span>
+            </div>
+
+            <div class="result-card">
+                <h3>Potential Savings</h3>
+                <p id="potential-savings" class="result-value">₹0</p>
+                <span>Compared with the most expensive supplier</span>
+            </div>
+        </div>
+
+        <div id="comparison-details"></div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     BUDGET OPTIMIZATION
+========================================== -->
+
+<section class="app-view calculator-section" id="budget-optimization">
+
+    <div class="section-heading">
+        <h2>Budget Optimization</h2>
+        <p>Find the lowest-cost supplier combination for your estimated construction materials.</p>
+    </div>
+
+    <div class="calculator-panel">
+
+        <h3>Project Budget</h3>
+
+        <div class="input-group">
+            <label for="project-budget">Available Budget (₹)</label>
+            <input
+                type="number"
+                id="project-budget"
+                min="1"
+                step="0.01"
+                placeholder="Enter your total budget"
+            >
+        </div>
+
+        <p class="panel-description">
+            Supplier rates are taken from the Price Comparison module.
+            Calculate material quantities and enter all supplier rates there first.
+        </p>
+
+        <button type="button" id="optimize-budget-btn">
+            Optimize Purchasing Plan
+        </button>
+
+        <p id="budget-error" class="error-message" hidden></p>
+
+    </div>
+
+    <div id="budget-results" class="calculator-panel" hidden>
+
+        <h3>Optimization Results</h3>
+
+        <div class="results-grid">
+
+            <div class="result-card">
+                <h3>Minimum Material Cost</h3>
+                <p id="budget-minimum-cost" class="result-value">₹0</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Available Budget</h3>
+                <p id="budget-available" class="result-value">₹0</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Remaining Budget</h3>
+                <p id="budget-remaining" class="result-value">₹0</p>
+            </div>
+
+        </div>
+
+        <div id="budget-status" class="budget-status"></div>
+
+        <h3>Recommended Purchasing Plan</h3>
+
+        <div id="budget-plan"></div>
+
+        <h3>Mathematical Model</h3>
+
+        <div class="optimization-explanation">
+            <p><strong>Objective:</strong> Minimize total material purchasing cost.</p>
+            <p><strong>Formula:</strong></p>
+            <p class="formula-display">
+                Minimum Cost = Σ (Required Quantity × Lowest Supplier Rate)
+            </p>
+            <p><strong>Budget constraint:</strong></p>
+            <p class="formula-display">
+                Minimum Cost ≤ Available Budget
+            </p>
+            <p>
+                Required material quantities remain fixed. The optimization
+                selects the least expensive supplier for each material.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     REPORTS
+========================================== -->
+
+<section class="app-view calculator-section" id="reports">
+
+    <div class="section-heading">
+        <h2>Project Reports</h2>
+        <p>Generate a downloadable summary of your construction estimates.</p>
+    </div>
+
+    <div class="calculator-panel">
+
+        <h3>Project Information</h3>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="report-project-name">Project Name</label>
+                <input
+                    type="text"
+                    id="report-project-name"
+                    placeholder="Enter project name"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="report-location">Project Location</label>
+                <input
+                    type="text"
+                    id="report-location"
+                    placeholder="Enter project location"
+                >
+            </div>
+
+        </div>
+
+        <p class="panel-description">
+            Complete the geometry and material calculations before generating
+            your report. Cost and supplier comparison results will be included
+            when available.
+        </p>
+
+        <button type="button" id="generate-report-btn">
+            Generate Project Report
+        </button>
+
+        <p id="report-error" class="error-message" hidden></p>
+
+    </div>
+
+    <div id="report-preview" class="calculator-panel" hidden>
+
+        <h3>Report Preview</h3>
+
+        <div id="report-content"></div>
+
+        <button type="button" id="download-report-btn">
+            Download Project Report
+        </button>
+
+    </div>
+
+</section>
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <section id="reports" class="app-view calculator-section">
+
+            <header class="topbar">
+                <div>
+                    <h1>Reports</h1>
+                    <p>Construction calculation reports.</p>
+                </div>
+            </header>
+
+            <div class="calculator-panel coming-soon">
+                <h2>Reports</h2>
+
+                <p>
+                    This module will organize and present
+                    the results of your construction calculations.
+                </p>
+
+                <p class="unit-note">Module planned for a future development stage.</p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            QuantMath © 2026 | Engineering Mathematics Project
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
